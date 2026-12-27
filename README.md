@@ -31,3 +31,17 @@ $ cat /etc/profile.d/hacker.sh
 - Entorno: Parrot OS | Kali Linux | Ollama | LM Studio
 - Enfoque: Automatización ofensiva con IA local
 - Filosofía: "Solo laboratorio, solo autorizado, siempre ético"
+```
+
+## 👁️ c13n0j0s
+
+> *No firma con su nombre. Firma en hexadecimal.*
+> *Cien ojos sobre la red, y ninguno se cierra.*
+
+Herramientas de defensa abiertas y en español, para quienes no tienen un equipo que los proteja. Cada proyecto es un ojo nuevo.
+
+| Ojo | Proyecto | Qué vigila |
+|---|---|---|
+| 01 | [File Integrity Monitor](01-file-integrity-monitor/) | Archivos modificados, nuevos o eliminados, con SHA-256 |
+
+**Próximos ojos:** Password Strength Checker · Log Analyzer · Failed Login Detector · File Metadata Viewer · EXIF Inspector
