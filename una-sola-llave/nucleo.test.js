@@ -66,3 +66,11 @@ test("el generador cumple las reglas", () => {
   assert.throws(() => N.generar({ largo: 8 }));
   assert.throws(() => N.generar({ largo: 3, nums: true }));
 });
+
+test("avisa de las frases con pocas palabras y no de las largas ni las aleatorias", () => {
+  const debil = clave => N.analizar(cuentas([`https://a.com,ana,${clave}`]))[0];
+  assert.deepEqual([debil("mi perro come pan").debil, debil("mi perro come pan").pocasPalabras], [true, true]);
+  assert.deepEqual([debil("abogado77").debil, debil("abogado77").pocasPalabras], [true, false]);
+  assert.equal(debil("tornillo oveja lampara cisne bosque pluma").debil, false);
+  assert.equal(debil("vT9#kLq2!xRw7$Zp").debil, false);
+});

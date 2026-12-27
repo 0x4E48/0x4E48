@@ -1,6 +1,6 @@
 // Lógica de Una Sola Llave. No usa la red ni la pantalla, para poder probarla aparte.
 const Nucleo = (() => {
-  const medir = typeof require === "function" ? require("./evaluador.js").evaluar : evaluar;
+  const M = typeof require === "function" ? require("../medidor/nucleo.js") : Medidor;
   const ALIAS = {
     url: ["url", "login_uri", "website", "web site", "sitio", "uri"],
     nombre: ["name", "title", "nombre", "título"],
@@ -85,8 +85,10 @@ const Nucleo = (() => {
     const agrupar = f => { const m = new Map(); for (const c of cuentas) { const k = f(c.clave); if (!m.has(k)) m.set(k, new Set()); m.get(k).add(c.sitio); } return m; };
     const iguales = agrupar(c => c), raices = agrupar(raiz);
     return cuentas.map(({ clave, ...c }, id) => {
-      const n = iguales.get(clave).size, r = raiz(clave), nivel = medir([...clave].slice(0, 256).join("")).nivel;
-      return { ...c, id, repetida: n > 1 ? n : 0, parecida: r.length >= 4 && raices.get(r).size > n, debil: /débil/i.test(nivel), filtrada: null };
+      const n = iguales.get(clave).size, r = raiz(clave), m = M.medir([...clave].slice(0, M.MAXIMO).join(""));
+      // Con palabras elegidas por una persona el cálculo es optimista: "Aceptable" (escalón 2) no alcanza.
+      const pocasPalabras = m.escalon === 2 && m.problemas.includes(M.MOTIVO_PALABRAS);
+      return { ...c, id, repetida: n > 1 ? n : 0, parecida: r.length >= 4 && raices.get(r).size > n, debil: m.escalon < 2 || pocasPalabras, pocasPalabras, filtrada: null };
     });
   }
 

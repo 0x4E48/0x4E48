@@ -41,7 +41,7 @@ function motivos(c) {
   if (c.filtrada > 0) m.push(["Ya se filtró: puede estar en listas de atacantes.", true]);
   if (c.repetida) m.push([`Usás la misma en ${c.repetida} sitios.`]);
   else if (c.parecida) m.push(["Se parece mucho a otra tuya."]);
-  if (c.debil) m.push(["Es fácil de adivinar."]);
+  if (c.debil) m.push([c.pocasPalabras ? "Tiene pocas palabras: se pueden adivinar enteras." : "Es fácil de adivinar."]);
   return m;
 }
 

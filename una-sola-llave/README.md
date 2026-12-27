@@ -10,13 +10,13 @@ Página gratuita y en español que lee las contraseñas exportadas de tu navegad
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Ejecutalo dentro de esta carpeta, abrí `http://localhost:8000` y tocá **Probar con un ejemplo**.
+Ejecutalo en la carpeta principal del repositorio, abrí `http://localhost:8000/una-sola-llave/` y tocá **Probar con un ejemplo**.
 
 ## Qué revisa
 
 - **Repetidas:** la misma contraseña en sitios distintos.
 - **Parecidas:** variantes como `Girasol2023` y `girasol2024!`.
-- **Débiles:** según el [medidor del ojo 02](../02-password-strength-checker/).
+- **Débiles:** según el [medidor](../medidor/). También avisa de las frases con pocas palabras, como `mi perro come pan`.
 - **Filtradas:** solo si lo pedís, con [Have I Been Pwned](https://haveibeenpwned.com/Passwords).
 
 El plan ordena primero correo, después dinero, redes, compras y otros.
