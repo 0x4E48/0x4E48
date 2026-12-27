@@ -1,0 +1,4 @@
+{
+  "autorizacion": "Laboratorio propio: Metasploitable en VirtualBox, red solo anfitrión",
+  "objetivos": ["192.168.56.101"]
+}

@@ -1,3 +1,6 @@
 __pycache__/
 .pytest_cache/
 baseline.json
+kuntur/alcance.json
+kuntur/informes/
+kuntur/registro.jsonl
