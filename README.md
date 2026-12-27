@@ -45,4 +45,8 @@ Herramientas de defensa abiertas y en español, para quienes no tienen un equipo
 | 01 | [File Integrity Monitor](01-file-integrity-monitor/) | Archivos modificados, nuevos o eliminados, con SHA-256 |
 | 02 | [Password Strength Checker](02-password-strength-checker/) | Contraseñas débiles y los patrones que las delatan |
 
+### 🔑 Una Sola Llave
+
+Ciberseguridad para gente común: [una página](una-sola-llave/) que encuentra tus contraseñas repetidas, débiles o filtradas y te da un plan para terminar recordando una sola. ¿Querés sumarte? [Contanos qué mejorarías](https://github.com/0x4E48/0x4E48/issues).
+
 **Próximos ojos:** Log Analyzer · Failed Login Detector · File Metadata Viewer · EXIF Inspector

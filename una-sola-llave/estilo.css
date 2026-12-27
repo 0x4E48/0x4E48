@@ -1,0 +1,43 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191814);--ink:light-dark(#1d1b16,#f6f1e2);--sol:light-dark(#ffd02e,#4a3b00);--marca:light-dark(#1d1b16,#ffd02e);--sobre:light-dark(#fff,#1d1b16);--linea:light-dark(#8a8473,#7d7765);--campo:light-dark(#fff,#24221c);--rojo:light-dark(#b3261e,#ff9a8c);--suave:light-dark(#fff4c9,#28251a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
+.ancho{max-width:1120px;margin:auto}
+.dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+header{background:var(--sol)}
+h1,h2{line-height:1.08;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:66ch}.nota{font-size:15px}
+svg{width:100%;display:block}.k{fill:light-dark(#fff8dc,#ffd02e)}.s{fill:light-dark(#c99a00,#211b00)}.l{stroke:light-dark(#c99a00,#8f7200);stroke-width:7;stroke-linecap:round}
+button,.boton{min-height:46px;padding:10px 18px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.4;color:var(--ink);background:var(--bg);border:2px solid var(--marca);border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.fuerte{background:var(--marca);color:var(--sobre)}button:hover,.boton:hover{text-decoration:underline}button:disabled{opacity:.6;cursor:default}
+:focus-visible,.boton:focus-within{outline:3px solid light-dark(#0b57d0,#a8c7fa);outline-offset:3px}
+#archivo{position:absolute;opacity:0;width:1px;height:1px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#aviso{color:light-dark(#8c1d18,#ffb4a9);font-weight:600}
+#aviso:empty,#estado:empty{margin:0}
+#cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin:20px 0}
+#cifras b{display:block;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.03em}
+#fugas{background:var(--suave);padding:4px 22px 18px;border-radius:8px;margin-top:22px}#fugas h3{margin-top:16px}
+#dias{display:grid;gap:6px}
+#dias h4{margin:18px 0 0;font-size:17px}
+.cuenta{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--linea);align-items:center}
+.cuenta input{width:24px;height:24px;accent-color:var(--marca)}
+.cuenta label{font-weight:700;overflow-wrap:anywhere}.cuenta label span{font-weight:400}
+.cuenta p{grid-column:2/-1;margin:0;font-size:15px}.cuenta .grave{color:var(--rojo);font-weight:600}
+.hecha label{text-decoration:line-through}
+a{color:inherit}
+.alerta{background:var(--sol);padding:14px 18px;border-radius:8px;max-width:none}
+#fabrica{background:var(--suave)}#fugas button{margin-bottom:10px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+.check{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin:0 16px 0 0;font-weight:400}.check input{width:22px;height:22px;accent-color:var(--marca)}
+input[type=text]{width:100%;min-height:48px;padding:10px 14px;font:16px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--campo);border:1px solid var(--linea);border-radius:8px}
+input[type=range]{width:100%;height:44px;accent-color:var(--marca)}
+.visor{background:var(--sol);padding:clamp(20px,3vw,36px);border-radius:8px}
+#nueva{display:block;font:700 clamp(22px,3vw,32px)/1.35 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;min-height:2.7em;margin-bottom:12px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin:22px 0 0}dt{font-weight:800;font-size:19px}dd{margin:4px 0 0}
+ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 40px}ol b{display:block;font-size:21px;margin-bottom:4px}
+#sumate{background:var(--sol)}
+@media(max-width:640px){.dos{grid-template-columns:minmax(0,1fr)}header svg{max-width:250px;margin:auto}.cuenta{grid-template-columns:32px minmax(0,1fr)}.cuenta a{grid-column:2}}

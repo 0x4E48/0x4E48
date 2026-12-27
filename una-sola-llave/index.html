@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.pwnedpasswords.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Una Sola Llave</title>
+<meta name="claude:search" content="Una Sola Llave es una página de ciberseguridad en español para quien está cansado de recordar contraseñas. Lee el archivo exportado del navegador, encuentra claves repetidas, débiles o filtradas y arma un plan diario para cambiarlas. Incluye un generador según las reglas de cada sitio. Diseño amarillo con una gran llave. También: auditor de contraseñas, password checkup.">
+<meta name="description" content="Ciberseguridad para todos: encontrá tus contraseñas repetidas, débiles o filtradas y seguí un plan simple para recordar una sola.">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="ancho dos">
+  <div>
+    <h1>Recordá una sola llave. Olvidate del resto.</h1>
+    <p>Ciberseguridad para gente común: encontrá tus contraseñas repetidas, débiles o filtradas y cambialas de a poco, con un plan de unos 10 minutos por día.</p>
+    <div class="fila"><label class="boton fuerte" id="soltar">Elegir mi archivo CSV<input id="archivo" type="file" accept=".csv,text/csv"></label><button id="ejemplo">Probar con un ejemplo</button></div>
+    <p class="nota">Tus contraseñas se revisan en este dispositivo: no se guardan ni se envían. Podés cortar internet y sigue funcionando, salvo la revisión de filtraciones.</p>
+    <p id="aviso" role="alert"></p>
+  </div>
+  <svg viewBox="0 0 460 300" aria-hidden="true"><g transform="rotate(-24 230 150)">
+    <path class="s" d="M118 74a86 86 0 1 0 72 126h150l22-22 22 22h26l34-40-24-28H190a86 86 0 0 0-72-58zm-22 58a30 30 0 1 1 0 60 30 30 0 0 1 0-60z" fill-rule="evenodd"/>
+    <path class="k" d="M112 62a86 86 0 1 0 72 126h150l22-22 22 22h26l34-40-24-28H184a86 86 0 0 0-72-58zm-22 58a30 30 0 1 1 0 60 30 30 0 0 1 0-60z" fill-rule="evenodd"/>
+    <path class="l" d="M196 142h206"/></g></svg>
+</div></header>
+<main>
+<section id="como"><div class="ancho">
+  <h2>Un foro hackeado puede abrir tu banco</h2>
+  <p>Si repetís la contraseña y un sitio la pierde, los atacantes la prueban automáticamente en tu correo, tu banco y tus redes. Así se corta esa cadena:</p>
+  <ol><li><b>Traés tus contraseñas</b>Exportás el archivo desde tu navegador. <a href="#exportar">Ver cómo se hace</a>.</li>
+  <li><b>Ves cuáles son peligrosas</b>La página marca las repetidas, parecidas, débiles y, si querés, las filtradas.</li>
+  <li><b>Cambiás tres por día</b>Empezás por el correo. Las nuevas las guarda un gestor y vos recordás una sola.</li></ol>
+</div></section>
+<section id="resultado" hidden><div class="ancho">
+  <h2 id="titular" tabindex="-1"></h2><p id="nota"></p>
+  <div id="cifras"></div>
+  <div id="fugas"><h3>¿Alguna ya se filtró?</h3>
+    <p>Se consulta Have I Been Pwned, un servicio reconocido. De cada contraseña salen solo 5 caracteres de su huella, que no alcanzan para saber cuál es.</p>
+    <button id="revisar" class="fuerte">Revisar filtraciones</button><p id="estado" role="status"></p></div>
+  <h3>Tu plan</h3>
+  <p>Tres cuentas por día. Primero el correo, porque desde ahí se recuperan las demás; después el dinero y las redes.</p>
+  <p id="avance" role="status"></p><div id="dias"></div>
+  <div class="fila"><button id="copiar">Copiar el plan sin contraseñas</button><button id="borrar">Borrar todo de esta página</button></div>
+  <p class="alerta"><b>Al terminar, borrá el archivo CSV</b> y vaciá la papelera. Contiene todas tus contraseñas sin protección. Revisá también que no se haya copiado a la nube.</p>
+</div></section>
+<section id="fabrica"><div class="ancho dos">
+  <div><h2>Una clave a la medida de cada sitio</h2>
+    <p>Unos piden solo números, otros símbolos. Elegí las reglas y guardá el resultado en tu gestor: no hace falta que lo recuerdes.</p>
+    <div class="fila" id="moldes"></div>
+    <label for="largo">Largo: <output id="verlargo" for="largo"></output> caracteres</label><input id="largo" type="range" min="4" max="40" value="20">
+    <label class="check"><input type="checkbox" id="minus" checked>Minúsculas</label><label class="check"><input type="checkbox" id="mayus" checked>Mayúsculas</label><label class="check"><input type="checkbox" id="nums" checked>Números</label>
+    <label for="simbolos">Símbolos que acepta el sitio</label><input id="simbolos" type="text" value="!@#$%&*-_+?" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="visor"><output id="nueva" aria-live="polite"></output><p id="fuerza"></p><div class="fila"><button id="otra" class="fuerte">Crear otra</button><button id="copiarclave">Copiar</button></div></div>
+</div></section>
+<section id="exportar"><div class="ancho">
+  <h2>Cómo sacar tus contraseñas del navegador</h2>
+  <p>Hacelo en tu computadora, nunca en una compartida. Los nombres pueden cambiar un poco según la versión.</p>
+  <dl><div><dt>Chrome</dt><dd>Menú, Contraseñas y autocompletado, Administrador de contraseñas, Configuración, Exportar contraseñas.</dd></div>
+  <div><dt>Edge</dt><dd>Menú, Configuración, Contraseñas, y en los tres puntos, Exportar contraseñas.</dd></div>
+  <div><dt>Firefox</dt><dd>Menú, Contraseñas, y en los tres puntos, Exportar contraseñas.</dd></div>
+  <div><dt>Mac</dt><dd>App Contraseñas, menú Archivo, Exportar todas las contraseñas.</dd></div>
+  <div><dt>Bitwarden y otros gestores</dt><dd>Buscá Exportar y elegí el formato CSV, sin cifrar.</dd></div></dl>
+</div></section>
+<section id="llave"><div class="ancho">
+  <h2>Elegí tu única llave y un plan B</h2>
+  <dl><div><dt>Usá un gestor de contraseñas</dt><dd>Bitwarden, KeePassXC o el que ya trae tu navegador o teléfono. Recuerda todas y vos recordás una: larga, única y que no uses en ningún otro lado.</dd></div>
+  <div><dt>Activá passkeys donde puedas</dt><dd>Entrás con huella, cara o PIN. En una computadora sin lector podés usar la de tu teléfono escaneando un código QR.</dd></div>
+  <div><dt>Preparate por si perdés el teléfono</dt><dd>Guardá los códigos de recuperación en papel y en un lugar seguro. Mejor si tenés un segundo dispositivo con acceso.</dd></div>
+  <div><dt>Verificación en dos pasos</dt><dd>Empezá por tu correo y tu banco. Es mejor una app de autenticación que un SMS, pero un SMS es mejor que nada.</dd></div></dl>
+</div></section>
+<section id="sumate"><div class="ancho">
+  <h2>Sumate a proteger a más gente</h2>
+  <p>Una Sola Llave es gratis y de código abierto. No hace falta programar: podés probarla con tu familia, contar qué no se entendió, traducirla o avisar de un error. Si sabés de seguridad, revisá el código e intentá romperlo.</p>
+  <p class="fila"><a class="boton fuerte" href="https://github.com/0x4E48/0x4E48/issues" rel="noopener noreferrer" target="_blank">Proponer o avisar algo</a><a class="boton" href="https://github.com/0x4E48/0x4E48/tree/main/una-sola-llave" rel="noopener noreferrer" target="_blank">Ver el código</a></p>
+  <p class="nota">Nunca publiques contraseñas ni tu archivo CSV, ni siquiera para mostrar un error.</p>
+</div></section>
+</main>
+<script src="evaluador.js"></script><script src="nucleo.js"></script><script src="app.js"></script>
+</body></html>
