@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>¿Cuánto aguanta tu contraseña?</title>
+<meta name="description" content="Escribí una contraseña y mirá cuánto resistiría, por qué y cómo mejorarla. Todo se calcula en tu dispositivo.">
+<link rel="stylesheet" href="../una-sola-llave/estilo.css"><link rel="stylesheet" href="medidor.css"></head><body>
+<header><div class="ancho">
+  <h1>¿Cuánto aguanta tu contraseña?</h1>
+  <label for="clave">Escribí una parecida a la tuya, no la verdadera</label>
+  <div class="entrada"><input id="clave" type="password" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"><button id="ver">Mostrar</button></div>
+  <div id="barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="veredicto" role="status"><p id="nivel">Todavía no escribiste nada</p><p id="frase">El resultado aparece acá mientras escribís.</p></div>
+  <p class="nota">No se guarda ni se envía: la página tiene prohibido conectarse a internet.</p>
+</div></header>
+<main>
+<section id="detalle" hidden><div class="ancho dos arriba">
+  <div><h2>Por qué</h2><ul id="motivos"></ul></div>
+  <div><h2>Cuánto tardarían</h2>
+    <dl><div><dt id="t-mal"></dt><dd>si el sitio la guardó mal y le roban los datos</dd></div>
+    <div><dt id="t-bien"></dt><dd>si el sitio la guardó bien y le roban los datos</dd></div></dl>
+    <p class="nota">Es un máximo estimado. Si ya se filtró, la repetís o tiene datos tuyos, puede caer al instante.</p></div>
+</div></section>
+<section id="fabrica"><div class="ancho dos">
+  <div><h2>Una fuerte que se puede recordar</h2>
+    <p>Seis palabras elegidas al azar resisten mucho y son más fáciles de escribir que un montón de símbolos. Imaginá una escena que las una.</p>
+    <p>No cambies las palabras por otras que te gusten: su fuerza viene del azar.</p></div>
+  <div class="visor"><output id="nueva" aria-live="polite"></output><div class="fila"><button id="otra" class="fuerte">Crear otra</button><button id="copiar">Copiar</button></div><p id="aviso" role="status"></p></div>
+</div></section>
+<section><div class="ancho">
+  <h2>¿No te llevás bien con la tecnología?</h2>
+  <dl><div><dt>Anotarla en papel está bien</dt><dd>Guardalo en tu casa, en un lugar seguro. No lo pegues en la pantalla ni lo lleves en la billetera.</dd></div>
+  <div><dt>Dejá que tu teléfono las recuerde</dt><dd>Cuando pregunte si querés guardar la contraseña, decile que sí. Protegé el teléfono con un buen PIN.</dd></div>
+  <div><dt>Empezá por tu correo</dt><dd>Desde ahí se recuperan las demás cuentas. Que tenga una contraseña que no uses en ningún otro lado.</dd></div>
+  <div><dt>Nadie serio te la va a pedir</dt><dd>Ni el banco ni el soporte técnico. Si te piden una contraseña o un código, cortá.</dd></div></dl>
+</div></section>
+<section id="sumate"><div class="ancho">
+  <h2>¿Tenés muchas contraseñas repetidas?</h2>
+  <p>Una Sola Llave las encuentra y te arma un plan para cambiarlas de a poco.</p>
+  <p class="fila"><a class="boton fuerte" href="../una-sola-llave/">Ir a Una Sola Llave</a><a class="boton" href="https://github.com/0x4E48/0x4E48/tree/main/medidor" rel="noopener noreferrer" target="_blank">Ver el código</a></p>
+</div></section>
+</main>
+<script src="../una-sola-llave/evaluador.js"></script><script src="palabras.js"></script><script src="nucleo.js"></script><script src="app.js"></script>
+</body></html>

@@ -49,6 +49,10 @@ Herramientas de defensa abiertas y en español, para quienes no tienen un equipo
 
 [Agentes de IA local](kuntur/) que reconocen tu laboratorio, separan hechos de hipótesis y preparan el hardening. Vos autorizás cada paso.
 
+### 💪 ¿Cuánto aguanta tu contraseña?
+
+[Probala desde el teléfono](https://0x4e48.github.io/0x4E48/medidor/): te dice cuánto resistiría, por qué y cómo mejorarla. No se guarda ni se envía. [Ver el proyecto](medidor/).
+
 ### 🔑 Una Sola Llave
 
 Ciberseguridad para gente común: [una página](una-sola-llave/) que encuentra tus contraseñas repetidas, débiles o filtradas y te da un plan para terminar recordando una sola. ¿Querés sumarte? [Contanos qué mejorarías](https://github.com/0x4E48/0x4E48/issues).

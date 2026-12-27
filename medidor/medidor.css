@@ -1,0 +1,14 @@
+.entrada{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+header label{margin-top:0}
+#clave{width:100%;min-height:64px;padding:10px 16px;font:clamp(20px,3vw,28px) ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--campo);border:2px solid var(--marca);border-radius:8px}
+#barra{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 14px}
+#barra i{height:16px;border-radius:4px;border:2px solid var(--marca)}
+#barra i.llena{background:var(--marca)}
+#veredicto{min-height:7.5em}
+#nivel{font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:8px}
+#frase{font-size:19px}
+.arriba{align-items:start}
+#motivos{padding-left:1.2em;margin:0;display:grid;gap:10px}
+#detalle dl{grid-template-columns:minmax(0,1fr);margin:0 0 18px}#detalle dt{font-size:27px;line-height:1.2}
+#aviso{color:inherit}
+@media(max-width:640px){.entrada{grid-template-columns:minmax(0,1fr)}.entrada button{justify-content:center}}
