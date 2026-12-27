@@ -43,5 +43,6 @@ Herramientas de defensa abiertas y en español, para quienes no tienen un equipo
 | Ojo | Proyecto | Qué vigila |
 |---|---|---|
 | 01 | [File Integrity Monitor](01-file-integrity-monitor/) | Archivos modificados, nuevos o eliminados, con SHA-256 |
+| 02 | [Password Strength Checker](02-password-strength-checker/) | Contraseñas débiles y los patrones que las delatan |
 
-**Próximos ojos:** Password Strength Checker · Log Analyzer · Failed Login Detector · File Metadata Viewer · EXIF Inspector
+**Próximos ojos:** Log Analyzer · Failed Login Detector · File Metadata Viewer · EXIF Inspector
